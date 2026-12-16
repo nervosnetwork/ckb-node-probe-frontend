@@ -6,6 +6,7 @@ import styles from "@/app/page.module.scss";
 import Country from "@/app/block/Country";
 import Version from "@/app/block/Version";
 import { useStateContext } from '../stateContext';
+import Link from 'next/link';
 
 const Index: React.FC = () => {
     const { type, setType } = useStateContext();
@@ -24,6 +25,10 @@ const Index: React.FC = () => {
     return (
         <>
             <OnlineNode nodes={data.length} />
+            <p className={styles.connectHint}>
+                Want your node on the map?{' '}
+                <Link href="/getConnectedInstruction">How to get connected</Link>
+            </p>
             <Map data={data} />
             <div className={styles.group}>
                 <div className={styles.chartWrapper}>
